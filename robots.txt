@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
 Disallow: /cms/
 
 Sitemap: https://iprakashlal.github.io/welding/sitemap.xml

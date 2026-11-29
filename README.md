@@ -9,7 +9,7 @@ Made with Site Studio. A professional website for a company, agency, firm or pra
 | `work.html` | Case studies, clients and testimonials (several-page mode) |
 | `about.html` | Company story, mission, values, numbers and team (several-page mode) |
 | `contact.html` | Enquiry form, contact details and FAQ (several-page mode) |
-| `admin.html` | The site's own CMS, including **Enquiries** |
+| `studio.html` | The site's own CMS, including **Enquiries** |
 | `supabase/enquiries.sql` | Database setup for saving enquiries (only needed for sites on GitHub Pages) |
 
 Switch between one page and several pages in the CMS under **Sections & pages**. In one-page mode, links to the other pages go to the matching section.
@@ -21,4 +21,4 @@ Switch between one page and several pages in the CMS under **Sections & pages**.
 - **On GitHub Pages with Supabase**: run `supabase/enquiries.sql` in Supabase → SQL Editor (change the site ID and email at the bottom), then add the Project URL, public key and site ID under **Contact → Enquiry form** in the CMS.
 - **Without Supabase**: the form opens the visitor's email app with the enquiry filled in, addressed to your contact email.
 
-Read enquiries under **Enquiries** in `admin.html` (or in the Studio). Only emails listed in `site_admins` for your site can see them.
+Read enquiries under **Enquiries** in `studio.html` (or in the Studio). Only emails listed in `site_admins` for your site can see them.
