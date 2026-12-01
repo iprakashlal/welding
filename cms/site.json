@@ -3,11 +3,11 @@
   "name": "Ram welding",
   "version": 7,
   "admin": "studio.html",
-  "exportedAt": "2026-12-01T11:55:29.529Z",
+  "exportedAt": "2026-12-01T19:30:48.784Z",
   "generator": "Site Studio",
   "studioBuild": {
-    "id": "8318ad4",
-    "at": "2026-12-01T11:47:56.764Z"
+    "id": "6d567df",
+    "at": "2026-12-01T19:23:20.342Z"
   },
   "badge": "1qt9bdp",
   "menu": {
@@ -83,5 +83,5 @@
     "studio": true
   },
   "menuV": "1dep38u",
-  "pdV": "1fw88pz"
+  "pdV": "1myv7lh"
 }
