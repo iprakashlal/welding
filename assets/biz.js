@@ -157,7 +157,7 @@ const FONTS = {
   "Manrope": "Manrope:wght@400;500;600;700;800", "Instrument Sans": "Instrument+Sans:wght@400;500;600;700", "IBM Plex Sans": "IBM+Plex+Sans:wght@400;500;600;700", "DM Sans": "DM+Sans:wght@400;500;700",
   "Work Sans": "Work+Sans:wght@400;500;600;700", "Inter": "Inter:wght@400;500;600;700;800", "Nunito Sans": "Nunito+Sans:wght@400;600;700", "Karla": "Karla:wght@400;500;700",
   "Lora": "Lora:ital,wght@0,400;0,500;0,600;0,700;1,400", "Source Serif 4": "Source+Serif+4:wght@400;600;700", "Figtree": "Figtree:wght@400;500;600;700", "Plus Jakarta Sans": "Plus+Jakarta+Sans:wght@400;500;600;700;800",
-  "Space Mono": "Space+Mono:wght@400;700", "Chakra Petch": "Chakra+Petch:wght@400;600;700", "Anton": "Anton", "Alfa Slab One": "Alfa+Slab+One", "Orbitron": "Orbitron:wght@400;600;800", "Quicksand": "Quicksand:wght@400;600;700", "Righteous": "Righteous", "JetBrains Mono": "JetBrains+Mono:wght@400;500;700", "Mulish": "Mulish:wght@400;600;700",
+  "Rozha One": "Rozha+One", "Yatra One": "Yatra+One", "Eczar": "Eczar:wght@400;500;600;700;800", "Kalam": "Kalam:wght@400;700", "Baloo 2": "Baloo+2:wght@400;500;600;700;800", "Martel": "Martel:wght@400;600;700;800", "Mukta": "Mukta:wght@400;500;600;700;800", "Hind": "Hind:wght@400;500;600;700", "Space Mono": "Space+Mono:wght@400;700", "Chakra Petch": "Chakra+Petch:wght@400;600;700", "Anton": "Anton", "Alfa Slab One": "Alfa+Slab+One", "Orbitron": "Orbitron:wght@400;600;800", "Quicksand": "Quicksand:wght@400;600;700", "Righteous": "Righteous", "JetBrains Mono": "JetBrains+Mono:wght@400;500;700", "Mulish": "Mulish:wght@400;600;700",
 };
 
 /* Line icons for services (24px grid, stroke = currentColor). */
@@ -206,7 +206,10 @@ function merge(def, val) {
 }
 function hexRgb(h) { h = String(h || "#000").replace("#", ""); if (h.length === 3) h = h.split("").map((c) => c + c).join(""); const n = parseInt(h, 16) || 0; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function lum(h) { const [r, g, b] = hexRgb(h).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; }
-const onColor = (h) => (lum(h) > .45 ? "#10141C" : "#FFFFFF");
+// White until it would fall under 3:1 (bold button text); dark text on lighter colours.
+const onColor = (h) => (lum(h) > .3 ? "#10141C" : "#FFFFFF");
+const contrastOf = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+function readableOn(c, bg, tx) { try { const A = hexRgb(c), B = hexRgb(tx); for (let w = 0; w <= 1.001; w += .1) { const m = "#" + A.map((v, i) => Math.round(v + (B[i] - v) * w).toString(16).padStart(2, "0")).join(""); if (contrastOf(m, bg) >= 3.2) return m; } } catch (e) {} return tx; }
 const initials = (s) => String(s || "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "•";
 let ASSETS = {};
 const HOST = (() => { try { const e = document.getElementById("site-host"); return e ? JSON.parse(e.textContent) : null; } catch (e) { return null; } })();
@@ -264,11 +267,14 @@ function toast(html) { let t = $("#toast"); if (!t) { t = document.createElement
    ============================================================ */
 let MOTIF = "geometric";
 function applyTheme(t) {
+  if (window.SiteNatural) t = SiteNatural.theme(t);
   const r = document.documentElement.style;
   r.background = t.bg; r.colorScheme = onColor(t.bg) === "#FFFFFF" ? "dark" : "light";
   if (!PREVIEW) try { localStorage.setItem("site-bg:" + location.pathname.replace(/[^/]*$/, ""), t.bg); } catch (e) {}
   ["bg", "surface", "deep", "text", "soft", "line", "c1", "c2", "c3"].forEach((k) => r.setProperty("--" + k, t[k]));
   ["c1", "c2", "c3", "deep", "surface"].forEach((k) => r.setProperty("--on-" + k, onColor(t[k])));
+  // The accent as small text (eyebrows): moved toward the text colour until it reads on the page (a pale accent on a pale page).
+  r.setProperty("--c1t", readableOn(t.c1, t.bg, t.text)); r.setProperty("--c3d", readableOn(t.c3, t.deep, onColor(t.deep)));
   const ib = t.introBg || t.deep; r.setProperty("--intro-bg", ib); r.setProperty("--intro-fg", t.introFg || onColor(ib));
   r.setProperty("--logo-r", Math.max(0, Math.min(50, t.logoRadius ?? 22)) + "%");
   r.setProperty("--r", (+t.radius || 0) + "px");
@@ -316,13 +322,14 @@ function heroPanel() {
   </div>`;
 }
 function heroHTML() {
-  const H = C.hero, vid = imgUrl(H.video), im = imgUrl(H.image);
+  const HG = window.SiteHeroGfx ? SiteHeroGfx.pick(C.hero.graphic) : "";
+  const H = C.hero, vid = HG ? "" : imgUrl(H.video), im = HG ? "" : imgUrl(H.image);
   // A hero video plays silently on a loop in the picture's place (the picture is its cover); still for visitors who asked for less motion.
   const film = vid ? `<video src="${esc(vid)}"${im ? ` poster="${esc(im)}"` : ""}${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : " autoplay"} muted loop playsinline aria-hidden="true"></video>` : "";
-  const media = vid ? `<div class="hero-media" data-edit="hero.video">${film}</div>` : im ? `<div class="hero-media" data-edit="hero.image"><img src="${esc(im)}" alt=""></div>` : (H.panel || {}).show === false ? "" : `<div class="hero-media none" data-edit="hero.panel.show">${heroPanel()}</div>`;
+  const media = HG === "none" ? "" : HG ? SiteHeroGfx.block(HG, { name: C.brand.name, role: C.brand.tagline, eyebrow: H.eyebrow, items: ((C.services || {}).items || []).map((x) => x.title), stats: ((C.stats || {}).items || []).map((x) => ({ value: x.value, label: x.label })), city: String((C.contact || {}).address || "").split(/[,\n]/).map((x) => x.trim()).filter(Boolean).slice(-1)[0] || "" }) : vid ? `<div class="hero-media" data-edit="hero.video">${film}</div>` : im ? `<div class="hero-media" data-edit="hero.image"><img src="${esc(im)}" alt=""></div>` : (H.panel || {}).show === false ? "" : `<div class="hero-media none" data-edit="hero.panel.show">${heroPanel()}</div>`;
   const badges = (H.badges || []).filter(Boolean).length ? `<ul class="badges">${H.badges.filter(Boolean).map((b) => `<li>${icon("shield", "bi")}${esc(b)}</li>`).join("")}</ul>` : "";
   const pic = im || vid;
-  return `<section class="hero${pic ? " has-img" : ""}" id="hero">${C.theme.layout === "full" && pic ? `<div class="hero-bg" data-edit="${vid ? "hero.video" : "hero.image"}"${im ? ` style="background-image:url('${esc(im)}')"` : ""}>${film}</div>` : ""}
+  return `<section class="hero${HG ? " has-gfx" : ""}${HG === "none" ? " hero-solo" : ""}${pic ? " has-img" : ""}" id="hero">${C.theme.layout === "full" && pic ? `<div class="hero-bg" data-edit="${vid ? "hero.video" : "hero.image"}"${im ? ` style="background-image:url('${esc(im)}')"` : ""}>${film}</div>` : ""}
     <div class="wrap hero-in"><div class="hero-text">${H.eyebrow ? `<p class="eyebrow">${esc(H.eyebrow)}</p>` : ""}<h1 class="h1 fit">${rich(H.title)}</h1>${H.lede ? `<p class="hero-lede">${rich(H.lede)}</p>` : ""}
       <div class="cta-row">${btn(H.ctaPrimary, H.ctaPrimaryTarget)}${btn(H.ctaSecondary, H.ctaSecondaryTarget, "sec")}</div>${badges}</div>
       ${C.theme.layout === "full" && pic ? "" : media}</div></section>`;
@@ -732,6 +739,7 @@ function maintGate(again) {
 }
 let lastHtml = "", drawn = false;
 function render() {
+  if (window.SiteNatural) SiteNatural.content(C); // real photos and natural backgrounds (assets/natural.js)
   // A several-page link opened while the site is one page goes to that section.
   // A section's own page: only while its link still says so; otherwise the visitor goes to that section on the main page.
   if (PAGE === "section" && !PREVIEW && !soloSections().has(soloCur())) { location.replace(multi() ? href(soloCur()) : PAGES.home + (RENDER[soloCur()] ? "#" + soloCur() : "")); return; }
