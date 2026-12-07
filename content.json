@@ -40,7 +40,36 @@
     "lineBreaks": "typed"
   },
   "cms": {
-    "adminPage": "admin"
+    "adminPage": "admin",
+    "themes": {
+      "mode": "current",
+      "list": []
+    },
+    "hide": [
+      "look",
+      "brand",
+      "menu",
+      "clients",
+      "stats",
+      "work",
+      "process",
+      "team",
+      "testimonials",
+      "pricing",
+      "video",
+      "wall",
+      "static-pages",
+      "selling",
+      "payments",
+      "warranty",
+      "emails",
+      "features",
+      "festival",
+      "languages",
+      "analytics",
+      "warranty-records"
+    ],
+    "pkg": "default"
   },
   "brand": {
     "name": "Ram Welding",
@@ -1831,7 +1860,8 @@
       "consent",
       "pay",
       "formprivacy",
-      "footer"
+      "footer",
+      "adminfeat"
     ],
     "v": {
       "emails": {
@@ -1902,6 +1932,38 @@
         "poweredBy": {
           "show": false
         }
+      },
+      "adminfeat": {
+        "def": "basic",
+        "tier": {
+          "static-pages": "off",
+          "customEngine": "off",
+          "legal": "basic",
+          "forms": "basic",
+          "enquiries": "basic",
+          "warranty-records": "pro",
+          "emails": "pro",
+          "selling": "pro",
+          "payments": "pro",
+          "look": "pro",
+          "brand": "pro"
+        },
+        "themeList": {
+          "pro": [
+            "biz-meridian",
+            "biz-harbor",
+            "biz-summit"
+          ],
+          "ultimate": [
+            "biz-ui-immersive-catering",
+            "biz-nimbus",
+            "biz-pz-haven-and-hearth",
+            "biz-aperture",
+            "biz-polar",
+            "biz-pz-textile-house",
+            "biz-ui-glass-bakery"
+          ]
+        }
       }
     }
   },
@@ -1931,8 +1993,8 @@
       "title": "Terms of use",
       "slug": "terms",
       "subtitle": "",
-      "updated": "2026-12-04",
-      "body": "These terms apply when you use this website, which is run by Ram Welding, Level 9, One BKC, Bandra Kurla Complex, Mumbai 400051. By using the site you agree to them.\n\n## Using this website\n\nPlease use the site lawfully and do not try to disrupt it, copy it in bulk or get into parts that are not public. We may change or withdraw content at any time.\n\n## Information on the site\n\nWe take care to keep descriptions, prices, opening hours and availability correct, but mistakes can happen. If something is wrong we will correct it and tell you before going ahead with anything that depends on it.\n\n## Enquiries and bookings\n\nA request sent through a form is not confirmed until we reply to confirm it.\n\n## Intellectual property\n\nThe text, pictures, logos and design on this site belong to Ram Welding or are used with permission. Please ask before reusing them.\n\n## Liability\n\nWe are responsible for what the law says we cannot exclude. Beyond that, we are not liable for indirect loss or for problems caused by events outside our reasonable control.\n\n## Privacy\n\nHow we handle personal data is explained in our Privacy policy.\n\n## Law and disputes\n\nThese terms are governed by the laws of India. Please contact us first so we can try to resolve any complaint; otherwise the courts where we are based will have jurisdiction.\n\n## Contact\n\nRam Welding\nLevel 9, One BKC, Bandra Kurla Complex, Mumbai 400051\nPhone: +91 22 4000 1234\nEmail: ram@gmail.com\n\nLast updated: 4 December 2026",
+      "updated": "2026-12-07",
+      "body": "These terms apply when you use this website, which is run by Ram Welding, Level 9, One BKC, Bandra Kurla Complex, Mumbai 400051. By using the site you agree to them.\n\n## Using this website\n\nPlease use the site lawfully and do not try to disrupt it, copy it in bulk or get into parts that are not public. We may change or withdraw content at any time.\n\n## Information on the site\n\nWe take care to keep descriptions, prices, opening hours and availability correct, but mistakes can happen. If something is wrong we will correct it and tell you before going ahead with anything that depends on it.\n\n## Enquiries and bookings\n\nA request sent through a form is not confirmed until we reply to confirm it.\n\n## Intellectual property\n\nThe text, pictures, logos and design on this site belong to Ram Welding or are used with permission. Please ask before reusing them.\n\n## Liability\n\nWe are responsible for what the law says we cannot exclude. Beyond that, we are not liable for indirect loss or for problems caused by events outside our reasonable control.\n\n## Privacy\n\nHow we handle personal data is explained in our Privacy policy.\n\n## Law and disputes\n\nThese terms are governed by the laws of India. Please contact us first so we can try to resolve any complaint; otherwise the courts where we are based will have jurisdiction.\n\n## Contact\n\nRam Welding\nLevel 9, One BKC, Bandra Kurla Complex, Mumbai 400051\nPhone: +91 22 4000 1234\nEmail: ram@gmail.com\n\nLast updated: 7 December 2026",
       "show": true,
       "inNav": false,
       "inFooter": true,
