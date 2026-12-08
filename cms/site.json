@@ -3,85 +3,366 @@
   "name": "Ram welding",
   "version": 7,
   "admin": "studio.html",
-  "exportedAt": "2026-12-07T20:16:56.220Z",
+  "exportedAt": "2026-12-08T05:04:22.994Z",
   "generator": "Site Studio",
   "studioBuild": {
-    "id": "00428b4",
-    "at": "2026-12-07T19:57:43.710Z"
+    "id": "6c651a9",
+    "at": "2026-12-08T04:29:08.942Z"
   },
   "badge": "1qt9bdp",
   "menu": {
+    "v": 2,
     "items": [
       {
-        "id": "look"
+        "id": "look",
+        "group": "Look & feel"
       },
       {
-        "id": "brand"
+        "id": "brand",
+        "group": "Look & feel"
       },
       {
         "id": "pages",
-        "label": "Menu & sections"
+        "group": "Pages & navigation"
       },
       {
-        "id": "hero"
+        "id": "menu",
+        "group": "Pages & navigation"
       },
       {
-        "id": "clients"
+        "id": "hero",
+        "group": "Pages & navigation"
       },
       {
-        "id": "services"
+        "id": "products",
+        "group": "Pages & navigation"
       },
       {
-        "id": "stats"
+        "id": "clients",
+        "group": "Pages & navigation"
       },
       {
-        "id": "work"
+        "id": "services",
+        "group": "Pages & navigation"
       },
       {
-        "id": "about"
+        "id": "stats",
+        "group": "Pages & navigation"
       },
       {
-        "id": "process"
+        "id": "work",
+        "group": "Pages & navigation"
       },
       {
-        "id": "team"
+        "id": "about",
+        "group": "Pages & navigation"
       },
       {
-        "id": "testimonials"
+        "id": "process",
+        "group": "Pages & navigation"
       },
       {
-        "id": "pricing"
+        "id": "team",
+        "group": "Pages & navigation"
       },
       {
-        "id": "faq"
+        "id": "testimonials",
+        "group": "Pages & navigation"
       },
       {
-        "id": "cta"
+        "id": "pricing",
+        "group": "Pages & navigation"
       },
       {
-        "id": "contact"
+        "id": "faq",
+        "group": "Pages & navigation"
       },
       {
-        "id": "footer"
+        "id": "cta",
+        "group": "Pages & navigation"
       },
       {
-        "id": "seo"
+        "id": "video",
+        "group": "Pages & navigation"
       },
       {
-        "id": "cms"
+        "id": "wall",
+        "group": "Pages & navigation"
       },
       {
-        "id": "enquiries"
+        "id": "contact",
+        "group": "Pages & navigation"
       },
       {
-        "id": "backup"
+        "id": "footer",
+        "group": "Pages & navigation"
       },
       {
-        "id": "account"
+        "id": "static-pages",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "social",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "enquiries",
+        "group": "Forms & records"
+      },
+      {
+        "id": "forms",
+        "group": "Forms & records"
+      },
+      {
+        "id": "warranty",
+        "group": "Forms & records"
+      },
+      {
+        "id": "warranty-records",
+        "group": "Forms & records"
+      },
+      {
+        "id": "payments",
+        "group": "Ecommerce"
+      },
+      {
+        "id": "selling",
+        "group": "Ecommerce"
+      },
+      {
+        "id": "festival",
+        "group": "Features"
+      },
+      {
+        "id": "languages",
+        "group": "Features"
+      },
+      {
+        "id": "analytics",
+        "group": "Analytics"
+      },
+      {
+        "id": "seo",
+        "group": "Analytics"
+      },
+      {
+        "id": "consent",
+        "group": "Legal content"
+      },
+      {
+        "id": "legal",
+        "group": "Legal content"
+      },
+      {
+        "id": "domain",
+        "group": "Advanced configuration"
+      },
+      {
+        "id": "emails",
+        "group": "Advanced configuration"
+      },
+      {
+        "id": "connections",
+        "group": "Advanced configuration"
+      },
+      {
+        "id": "features",
+        "group": "Advanced configuration"
+      },
+      {
+        "id": "cms",
+        "group": "Settings"
+      },
+      {
+        "id": "help",
+        "group": "Settings"
+      },
+      {
+        "id": "people",
+        "group": "Settings"
+      },
+      {
+        "id": "account",
+        "group": "Settings",
+        "hidden": true
+      },
+      {
+        "id": "backup",
+        "group": "Settings",
+        "hidden": true
       }
     ],
-    "studio": true
+    "studioItems": [
+      {
+        "id": "look",
+        "group": "Look & feel"
+      },
+      {
+        "id": "brand",
+        "group": "Look & feel"
+      },
+      {
+        "id": "pages",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "menu",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "hero",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "products",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "clients",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "services",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "stats",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "work",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "about",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "process",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "team",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "testimonials",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "pricing",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "faq",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "cta",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "video",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "wall",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "contact",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "footer",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "static-pages",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "social",
+        "group": "Pages & navigation"
+      },
+      {
+        "id": "enquiries",
+        "group": "Forms & records"
+      },
+      {
+        "id": "forms",
+        "group": "Forms & records"
+      },
+      {
+        "id": "warranty-records",
+        "group": "Forms & records"
+      },
+      {
+        "id": "warranty",
+        "group": "Forms & records"
+      },
+      {
+        "id": "payments",
+        "group": "Ecommerce"
+      },
+      {
+        "id": "selling",
+        "group": "Ecommerce"
+      },
+      {
+        "id": "festival",
+        "group": "Features"
+      },
+      {
+        "id": "languages",
+        "group": "Features"
+      },
+      {
+        "id": "seo",
+        "group": "Analytics"
+      },
+      {
+        "id": "consent",
+        "group": "Legal content"
+      },
+      {
+        "id": "legal",
+        "group": "Legal content"
+      },
+      {
+        "id": "connections",
+        "group": "Advanced configuration"
+      },
+      {
+        "id": "emails",
+        "group": "Advanced configuration"
+      },
+      {
+        "id": "features",
+        "group": "Advanced configuration"
+      },
+      {
+        "id": "custom",
+        "group": "Advanced configuration"
+      },
+      {
+        "id": "cms",
+        "group": "Settings"
+      },
+      {
+        "id": "backup",
+        "group": "Settings"
+      },
+      {
+        "id": "code",
+        "group": "Settings"
+      },
+      {
+        "id": "tools",
+        "group": "Publish & tools"
+      }
+    ]
   },
-  "menuV": "1dep38u",
+  "menuV": "8fuo1j",
   "pdV": "2sd58x"
 }
