@@ -1922,7 +1922,9 @@
       "pay": {},
       "formprivacy": {
         "privacy": {
-          "blockMaps": false
+          "blockMaps": false,
+          "formConsent": true,
+          "spam": true
         }
       },
       "footer": {
@@ -2010,6 +2012,8 @@
     }
   ],
   "privacy": {
-    "blockMaps": false
+    "blockMaps": false,
+    "formConsent": true,
+    "spam": true
   }
 }
