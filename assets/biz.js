@@ -306,6 +306,8 @@ function setTitle() {
   const off = PAGE === "offer" ? (() => { try { const id = new URLSearchParams(location.search).get("o"); return (sellItems().find((x) => x.id === id) || {}).name || ""; } catch (e) { return ""; } })() : "";
   const label = off ? off : PAGE === "cart" ? C.shop.cartLabel || "Cart" : PAGE === "pay" ? C.shop.payTitle || "Payment" : pr ? pr.name : PAGE === "products" ? (C.site.pageLabels || {}).products || C.products.title || "Products" : PAGE === "section" ? (C.sections.find((x) => x.id === soloCur()) || {}).label || "" : PAGE === "home" || !multi() ? "" : PAGE === "warranty" ? C.warranty.navLabel || "Warranty" : PAGE === "page" ? ((window.SitePages && window.SitePages.find(C, spCur(), PREVIEW)) || {}).title || "" : (C.site.pageLabels || {})[PAGE] || "";
   document.title = !label ? one(C.seo.title || C.brand.name) : one((C.seo.titlePattern || "{page} · {site}").replace(/\{page\}/g, label).replace(/\{site\}/g, one(C.brand.name)));
+  // Search listing paused from the admin's Home: the page says "noindex" straight away, without waiting for a publish.
+  { const m = document.head.querySelector('meta[name="robots"][data-seo]'); if (C.seo.noindex && !PREVIEW) { if (!m) { const r = document.createElement("meta"); r.name = "robots"; r.content = "noindex, nofollow"; r.setAttribute("data-seo", ""); document.head.appendChild(r); } } else if (m) m.remove(); }
 }
 
 /* ============================================================
@@ -530,6 +532,22 @@ function offerPage() {
 /** The cart and the payment page: drawn by assets/sell.js into these places. */
 const cartPage = () => `<section class="phead" id="page"><div class="wrap"><p class="crumbs"><a href="${PAGES.home}">${esc(C.site.pageLabels.home || "Home")}</a> / ${esc(C.shop.cartLabel || "Cart")}</p><h1 class="h1">${esc(C.shop.cartLabel || "Cart")}</h1></div></section><section class="sell-page"><div class="wrap" id="sell-cart" aria-live="polite"></div></section>`;
 const payPage = () => `<section class="phead" id="page"><div class="wrap"><p class="crumbs"><a href="${PAGES.home}">${esc(C.site.pageLabels.home || "Home")}</a> / <a href="${PAGES.cart}">${esc(C.shop.cartLabel || "Cart")}</a> / ${esc(C.shop.payTitle || "Payment")}</p><h1 class="h1">${esc(C.shop.payTitle || "Payment")}</h1>${C.shop.payLede ? `<p class="hero-lede">${rich(C.shop.payLede)}</p>` : ""}</div></section><section class="sell-page"><div class="wrap" id="sell-pay"></div></section>`;
+/* The client area (content.account, assets/acct.js): a customer signs in with a one-time code and opens "My account":
+   their orders, and Documents, where they and the business share files and links with comments. It is only offered
+   when the site's database can send the code; until then its link in the menu stays hidden. */
+let acctP, acctReady = false;
+const acctOn = () => !!(C.account && C.account.on);
+function clientArea() {
+  if (!acctOn()) return;
+  const A = C.account, base = { kind: "business", addresses: false, ask: {}, ui: A.ui || {}, docs: !!(A.docs && A.docs.on), bizName: C.brand.name, money: (n) => money(n), biz: { name: C.brand.name } };
+  const start = (opts) => (acctP ||= new Promise((ok, no) => { if (window.SiteAcct) return ok(); const s = document.createElement("script"); s.src = "assets/acct.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }))
+    .then(() => { window.SiteAcct.init(opts); acctReady = true; $$("[data-acct]").forEach((a) => { a.hidden = false; }); if (location.hash === "#account") window.SiteAcct.open(); }).catch(() => {});
+  if (acctReady) return void $$("[data-acct]").forEach((a) => { a.hidden = false; });
+  if (PREVIEW) return void start({ ...base, demo: true, api: "", site: "preview", acct: { by: A.by || "email", phone: [], email: true } });
+  if (!(HOST && HOST.api && HOST.site)) return;
+  fetch(HOST.api + "/site/" + encodeURIComponent(HOST.site) + "/can", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.acct) start({ ...base, api: HOST.api, site: HOST.site, acct: j.acct }); }).catch(() => {});
+}
+document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("[data-acct]"); if (!a || !window.SiteAcct) return; e.preventDefault(); window.SiteAcct.open(); });
 /* Cart, payment page and the buttons (assets/sell.js, loaded once something is for sale). */
 let sellP;
 function sell() {
@@ -565,9 +583,10 @@ function navHTML() {
       <a class="brand" href="${multi() || PAGE !== "home" ? PAGES.home : "#top"}">${imgUrl(B.logoVideo) ? `<video class="logo" src="${esc(imgUrl(B.logoVideo))}"${logo ? ` poster="${esc(logo)}"` : ""} autoplay muted loop playsinline aria-hidden="true" style="${logoCss(36)}"></video>` : logo ? `<img class="logo" src="${esc(logo)}" alt="" style="${logoCss(36)}">` : `<span class="logo mark" style="${logoCss(36).replace(/height:(\d+)px;width:auto.*/, "width:$1px;height:$1px")}">${esc(initials(B.name))}</span>`}${B.showName !== false ? `<span class="bn">${esc(B.name)}</span>` : ""}</a>
       <nav class="links" aria-label="Main">${items.map((i) => `<a href="${esc(i.url)}"${i.on ? ' aria-current="page"' : ""}>${esc(i.label)}</a>`).join("")}</nav>
       ${shopOn() && sellItems().length ? `<a class="nav-cart" href="${PAGES.cart}" data-cart aria-label="${esc(C.shop.cartLabel || "Cart")}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="nav-cart-n" data-cart-n hidden>0</span></a>` : ""}
+      ${acctOn() && C.account.inNav !== false ? `<a class="nav-acct" href="#account" data-acct${acctReady ? "" : " hidden"}>${esc(C.account.label || "My account")}</a>` : ""}
       ${C.nav.cta ? `<a class="btn pri nav-cta" href="${esc(href(C.nav.ctaTarget || "contact"))}">${esc(C.nav.cta)}</a>` : ""}
       <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span></button></div>
-    <nav class="mnav" id="mnav" aria-label="Main">${items.map((i) => `<a href="${esc(i.url)}">${esc(i.label)}</a>`).join("")}${C.nav.cta ? `<a class="btn pri" href="${esc(href(C.nav.ctaTarget || "contact"))}">${esc(C.nav.cta)}</a>` : ""}</nav></header>`;
+    <nav class="mnav" id="mnav" aria-label="Main">${items.map((i) => `<a href="${esc(i.url)}">${esc(i.label)}</a>`).join("")}${acctOn() && C.account.inNav !== false && !menuOn() ? `<a href="#account" data-acct${acctReady ? "" : " hidden"}>${esc(C.account.label || "My account")}</a>` : ""}${C.nav.cta ? `<a class="btn pri" href="${esc(href(C.nav.ctaTarget || "contact"))}">${esc(C.nav.cta)}</a>` : ""}</nav></header>`;
 }
 function pageHead() {
   const S = { services: C.services, work: C.work, about: C.about, contact: C.contact }[PAGE];
@@ -713,6 +732,8 @@ function menuGo(it) {
   if (t === "url") { const u = String(it.url || "").trim(); return { url: safeUrl(u) || (/^(#|\/|\.\/|[\w-]+\.html)/.test(u) ? u : "") }; }
   if (t === "page") { const p = spList().find((x) => x.id === it.page); return p ? { url: spHref(p), on: PAGE === "page" && spSlug(p) === spSlug({ slug: spCur() }) } : { url: "" }; }
   if (t === "warranty") return swOn() ? { url: multi() ? PAGES.warranty : "#warranty", on: PAGE === "warranty" } : { url: "" };
+  if (t === "cart") return { url: PAGES.cart, on: PAGE === "cart" };
+  if (t === "account") return { url: "#account" };
   const url = href(t === "home" ? "hero" : t);
   if (!multi() && soloSections().has(t)) return { url, on: PAGE === "section" && soloCur() === t, self: true };
   return { url: t === "home" && !multi() ? AT + "#top" : url, on: (multi() && (url === PAGES[PAGE] || (PAGE === "product" && url === PAGES.products))) || (PAGE === "section" && soloCur() === t) };
@@ -726,7 +747,12 @@ function menu() {
       window.SiteMenu.mount(C, { navs: [".nav .links", "#mnav"], keep: "a.btn", resolve: menuGo, onPick: (a, e) => {
         const b = $(".burger"), m = $("#mnav"); b && b.setAttribute("aria-expanded", "false"); m && m.classList.remove("open");
         if (a.getAttribute("href") === "#warranty" && swOn() && !multi()) { e.preventDefault(); swOpen(); }
+      }, special: {
+        // The cart and "My account" as links of the owner's menu (see assets/menu.js for where each is drawn).
+        cart: { on: () => shopOn() && sellItems().length > 0, fixed: ".nav .nav-cart", dress: (a) => { a.setAttribute("data-cart", ""); } },
+        account: { on: () => acctOn() && C.account.inNav !== false, fixed: ".nav .nav-acct", tailIn: "#mnav", dress: (a) => { a.setAttribute("data-acct", ""); a.hidden = !acctReady; } },
       } });
+      if (window.SiteSell && window.SiteSell.badge) window.SiteSell.badge();
       done();
     }).catch(done);
 }
@@ -771,7 +797,7 @@ function render() {
   bind();
   if (PAGE === "warranty") swMount();
   if (PAGE === "page" && window.SitePages) window.SitePages.after(window.SitePages.find(C, spCur(), PREVIEW));
-  slides(); heroLogo(); video(); social(); wall(); menu(); lang(); consent(); addons(); festival(); sell();
+  slides(); heroLogo(); video(); social(); wall(); menu(); lang(); consent(); addons(); festival(); sell(); clientArea();
   if (window.SiteFX) try { window.SiteFX.init({ root: $("#app"), brand: C.theme.introTitle || C.brand.name, badge: C.poweredBy, bgs: C.sectionBg, asset: imgUrl, fonts: FONTS, c: C, policy: policyUrl(), again: render }); } catch (e) {}
 }
 
